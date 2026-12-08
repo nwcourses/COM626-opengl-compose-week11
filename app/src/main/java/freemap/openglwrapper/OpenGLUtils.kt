@@ -10,7 +10,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
 import java.nio.ShortBuffer
-import java.io.IntBuffer
+import java.nio.IntBuffer
 
 object OpenGLUtils {
     // http://stackoverflow.com/questions/6414003/using-surfacetexture-in-android
