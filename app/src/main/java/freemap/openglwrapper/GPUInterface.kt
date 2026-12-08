@@ -85,6 +85,7 @@ class GPUInterface(val id: String="DefaultGPUInterface")  {
     fun drawElements(indices: Buffer,  mode: Int = GLES20.GL_TRIANGLES, indexType: Int = GLES20.GL_UNSIGNED_SHORT) {
         GLES20.glDrawElements(mode, indices.limit(), indexType, indices)
     }
+    
     fun getAttribLocation(shaderVar: String): Int {
         if(valid) {
             val index = GLES20.glGetAttribLocation(shaderProgram, shaderVar)
@@ -133,10 +134,8 @@ class GPUInterface(val id: String="DefaultGPUInterface")  {
 
         if (valid) {
 
-
             vertices.position(vertexDisplacement)
             GLES20.glVertexAttribPointer(attrVarRef, 3, GLES20.GL_FLOAT, false, stride, vertices)
-
 
             vertices.position(textureDisplacement) // texcoords begin at record 3
 
@@ -195,5 +194,20 @@ class GPUInterface(val id: String="DefaultGPUInterface")  {
         if(i != GLES20.GL_NO_ERROR) {
             Log.e("OpenGLWrapper.GPUInterface", "**********OpenGL error for GPU interface $id at $location code $i")
         }
+    }
+    
+    fun drawIndexedBufferedDataVbo(vBufId: Int, iBufId: Int,  stride: Int, attrVarRef: Int, nIndices: Int, indexType: Int = GLES20.GL_UNSIGNED_SHORT, mode: Int = GLES20.GL_TRIANGLES) {
+        GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, vBufId)
+        GLES20.glVertexAttribPointer(attrVarRef, 3, GLES20.GL_FLOAT, false, stride, 0)
+        GLES20.glBindBuffer(GLES20.GL_ELEMENT_ARRAY_BUFFER, iBufId)
+        GLES20.glDrawElements(mode, nIndices, indexType, 0)
+    }
+
+    fun drawTexturedBufferedDataVbo(vBufId: Int, iBufId: Int,  stride: Int, attrVarRef: Int, attrTexRef: Int, nIndices: Int, indexType: Int = GLES20.GL_UNSIGNED_SHORT, mode: Int = GLES20.GL_TRIANGLES) {
+        GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, vBufId)
+        GLES20.glVertexAttribPointer(attrVarRef, 3, GLES20.GL_FLOAT, false, stride, 0)
+        GLES20.glVertexAttribPointer(attrTexRef, 2, GLES20.GL_FLOAT, false, stride, 3*Float.SIZE_BYTES)
+        GLES20.glBindBuffer(GLES20.GL_ELEMENT_ARRAY_BUFFER, iBufId)
+        GLES20.glDrawElements(mode, nIndices, indexType, 0)
     }
 }
